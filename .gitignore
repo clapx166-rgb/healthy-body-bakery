@@ -1,0 +1,72 @@
+# ── Secrets ──────────────────────────────────────────────────────
+# Nothing here today, but these must never be committed later.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+credentials.json
+secrets.json
+
+# ── Dependencies ─────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+bower_components/
+jspm_packages/
+
+# ── Build output ─────────────────────────────────────────────────
+dist/
+build/
+out/
+.output/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.svelte-kit/
+.astro/
+
+# ── Deploy tooling ───────────────────────────────────────────────
+.vercel
+.netlify
+
+# ── Editor / OS ──────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Logs ─────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Local tooling config ─────────────────────────────────────────
+# settings.local.json holds machine-specific tool permissions and
+# launch.json points at absolute paths on this Mac. Neither is
+# meaningful to anyone else, and neither belongs in a public repo.
+.claude/settings.local.json
+.claude/launch.json
+
+# ── Working files, not part of the site ──────────────────────────
+# The archived pre-rebuild version of the site, kept locally only.
+_previous-build/
+
+# ── Other projects sharing this folder ───────────────────────────
+# CraziCakes is a separate client site that happens to live in the
+# same parent directory. It gets its own repo.
+crazicakes/

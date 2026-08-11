@@ -1,0 +1,730 @@
+@charset "utf-8";
+/* ══════════════════════════════════════════════════════════════
+   Healthy Body Bakery
+   Direction: "The Ingredient Document" (Gate 3)
+
+   Every colour below is measured from the brand's own logo or
+   photography. Nothing is picked by eye.
+
+   One radius system: 0. The logo's frame is a sharp double rule
+   with notched corners, so nothing on this site is rounded.
+   One accent: --gold, used only as rule, seal and marker. It
+   fails contrast as text on cream (1.8:1) and never carries text.
+   No !important anywhere.
+   ══════════════════════════════════════════════════════════════ */
+
+@font-face{
+  font-family:'Fraunces';
+  src:url('assets/fonts/fraunces.woff2') format('woff2');
+  font-weight:400 700; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Source Serif 4';
+  src:url('assets/fonts/sourceserif.woff2') format('woff2');
+  font-weight:400 700; font-style:normal; font-display:swap;
+}
+
+/* ── Tokens ──────────────────────────────────────────────────── */
+:root{
+  /* measured */
+  --cream:#F4EEE5;   /* logo ink,  3.23% of monogram pixels     */
+  --walnut:#604028;  /* the bakery's walnut tabletop            */
+  --brown:#3A2D24;   /* logo field, 86.9% of monogram pixels    */
+  --crumb:#201713;   /* black-cocoa crumb, cut-cake cross-sect. */
+  --gold:#E0A850;    /* the gold board under every order cake   */
+  --grain:#605040;   /* the raw grain macro                     */
+
+  /* roles */
+  --ground:var(--cream);
+  --ink:var(--walnut);
+  --ink-soft:#7A5A3E;
+  --surface:#EDE5D9;
+  --rule:rgba(96,64,40,.22);
+  --rule-firm:rgba(96,64,40,.44);
+  --on-dark:var(--cream);
+
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+
+  --wrap:1180px;
+  --gut:clamp(1.15rem,4vw,2.75rem);
+
+  /* dense on purpose: airy is the category default */
+  --sec-y:clamp(3rem,7vw,5.5rem);
+
+  /* Motion is driven through these tokens rather than a blanket
+     override, because a `*` reset cannot outrank `.btn` without
+     !important. Zeroing the token at the source works with the
+     cascade instead of fighting it.
+
+     Two families on purpose:
+       --dur*   colour and opacity. Survives reduced motion, gentler.
+       --move*  anything that changes position or size. Zeroed under
+                reduced motion, because that is the part that causes
+                trouble; fades still aid comprehension.            */
+  --dur:.16s;
+  --dur-slow:.18s;
+  --move-flip:.24s;    /* layout animation on the filter            */
+  --move-panel:.2s;    /* accordion open                            */
+  --move-panel-out:.16s;/* accordion close: exit faster than enter  */
+  --move-nav:.18s;
+  --move-nav-out:.14s;
+  --spin:.7s;
+
+  /* The built-in keywords are too weak to read as deliberate. */
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:var(--crumb);
+    --ink:#EFE7DA;
+    --ink-soft:#C0AC94;
+    --surface:#2A1F19;
+    --rule:rgba(244,238,229,.20);
+    --rule-firm:rgba(244,238,229,.40);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:1.0625rem;
+  line-height:1.62;
+  font-variation-settings:'opsz' 20;
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
+}
+body.nav-open{overflow:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+button{font:inherit;color:inherit}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ── Details that only get noticed when they are missing ─────── */
+
+/* The header is sticky at ~65px. Without this, every in-page link
+   drops the section's eyebrow underneath it. */
+main > section[id]{scroll-margin-top:6rem}
+@media (min-width:1000px){ main > section[id]{scroll-margin-top:8rem} }
+
+/* Default selection is a cold browser blue against a warm brand.
+   Gold on crumb measures 8.3:1. */
+::selection{background:var(--gold);color:var(--crumb)}
+
+/* Safe to remove only because pressable things have their own
+   :active feedback. */
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}
+
+/* Avoids a single-word last line in running copy. */
+p,dd,figcaption,.ing{text-wrap:pretty}
+
+/* The count changes as you filter; tabular figures stop it shifting. */
+.filter-note,.tel,.hours{font-variant-numeric:tabular-nums}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;background:var(--walnut);color:var(--cream);padding:.7rem 1rem;z-index:60}
+.skip:focus{left:0}
+
+/* ── Type ────────────────────────────────────────────────────── */
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+
+/* Optical size has to track the size actually rendered, not the size
+   at the widest breakpoint. The h1 is ~38px on a phone and ~74px on a
+   desktop; asking for the 144pt cut at both leaves the mobile
+   headline far too fine. Tracking tightens as the size grows, which
+   is the same correction made by hand in metal. */
+h1{
+  font-size:clamp(2.35rem,8.5vw,4.6rem);
+  line-height:1.03;letter-spacing:-.014em;
+  font-variation-settings:'opsz' 60;
+}
+h2{
+  font-size:clamp(1.6rem,4.2vw,2.5rem);
+  line-height:1.12;letter-spacing:-.008em;
+  font-variation-settings:'opsz' 36;
+}
+@media (min-width:700px){
+  h1{line-height:1.02;letter-spacing:-.022em;font-variation-settings:'opsz' 144}
+  h2{line-height:1.1;letter-spacing:-.015em;font-variation-settings:'opsz' 72}
+}
+h3,h4{margin:0;font-weight:600;font-size:1rem}
+p{margin:0}
+
+.eyebrow,.code{
+  font-weight:600;font-size:.6875rem;text-transform:uppercase;
+  letter-spacing:.17em;font-variation-settings:'opsz' 8;
+}
+.eyebrow{display:block;color:var(--ink-soft);margin-bottom:.85rem}
+.lede{font-size:1.125rem;line-height:1.55;max-width:62ch;margin-top:1rem}
+.tiny{font-size:.875rem;line-height:1.5;color:var(--ink-soft)}
+.gold-rule{height:2px;width:64px;background:var(--gold)}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.78rem 1.3rem;min-height:44px;
+  background:var(--walnut);color:var(--cream);
+  border:1px solid var(--walnut);border-radius:0;
+  font-weight:600;font-size:.9375rem;text-decoration:none;white-space:nowrap;
+  cursor:pointer;transition:background var(--dur) ease,color var(--dur) ease,transform var(--dur) ease;
+}
+.btn:hover{background:var(--crumb);border-color:var(--crumb)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-firm)}
+.btn.ghost:hover{background:var(--surface);border-color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:progress}
+@media (prefers-color-scheme:dark){
+  .btn{background:var(--cream);color:var(--crumb);border-color:var(--cream)}
+  .btn:hover{background:#fff;border-color:#fff}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-firm)}
+  .btn.ghost:hover{background:var(--surface)}
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+/* Logo centred with navigation split either side, taken from the
+   bakery's own live site. For that to read, the two sides have to
+   weigh roughly the same, so the open/closed state and the phone
+   move to a thin strip above rather than loading the right-hand
+   side. That strip scrolls away; only the nav row sticks. */
+.head-util{display:none;background:var(--surface);border-bottom:1px solid var(--rule)}
+.head-util-in{display:flex;align-items:center;justify-content:flex-end;gap:1.4rem;min-height:38px}
+
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:var(--ground);border-bottom:1px solid var(--rule-firm);
+}
+.head-in{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  gap:.75rem;padding-block:.3rem;
+}
+.head-l{justify-self:start;display:flex;align-items:center;gap:1.5rem;min-width:0}
+.head-r{justify-self:end;display:flex;align-items:center;gap:1.5rem;min-width:0}
+
+/* The badge PNG is 480x600 but its artwork only occupies 445x218 at
+   x=18,y=151 - 64% of the canvas is empty transparent padding, and
+   that padding, not the mark, was making the header tall. Rather than
+   ship a second cropped asset, the box is sized to the artwork and
+   the image is scaled and offset so only the ink shows. One variable
+   drives all of it; the ratios are the measured pixel bounds. */
+.brand{
+  justify-self:center;
+  display:block;overflow:hidden;text-decoration:none;
+  --logo-w:124px;
+  width:var(--logo-w);
+  height:calc(var(--logo-w) * 218 / 445);
+}
+.brand img{
+  display:block;max-width:none;
+  width:calc(var(--logo-w) * 480 / 445);
+  height:auto;
+  margin-left:calc(var(--logo-w) * -18 / 445);
+  margin-top:calc(var(--logo-w) * -151 / 445);
+}
+@media (prefers-color-scheme:dark){ .brand img{filter:invert(1) brightness(1.9) contrast(.85)} }
+
+.nav-side{display:none;gap:1.5rem}
+.nav-side a{text-decoration:none;font-size:.9375rem;padding-block:.4rem;white-space:nowrap}
+.nav-side a:hover{text-decoration:underline}
+.nav-side a[aria-current]{
+  text-decoration:underline;text-decoration-color:var(--gold);
+  text-decoration-thickness:2px;text-underline-offset:.3em;
+}
+
+.status{display:inline-flex;align-items:center;gap:.45rem;font-size:.8125rem;color:var(--ink-soft)}
+.status[data-empty]{visibility:hidden}
+.status .dot{width:7px;height:7px;background:var(--ink-soft);flex:0 0 auto}
+.status[data-open="true"] .dot{background:#4E7A4A}
+@media (prefers-color-scheme:dark){ .status[data-open="true"] .dot{background:#8FBF88} }
+
+.tel{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  min-height:44px;min-width:44px;
+  font-weight:600;font-size:.9375rem;text-decoration:none;white-space:nowrap;
+}
+.tel:hover{text-decoration:underline}
+/* The compact one that rides in the nav row on small screens. */
+.tel-m span{font-size:1.25rem}
+
+.burger{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:none;border:1px solid var(--rule-firm);
+  padding:.5rem .7rem;min-height:44px;cursor:pointer;
+  font-size:.8125rem;font-weight:600;
+}
+.burger .bars{width:16px;height:9px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+
+/* Origin-aware: the burger sits top left, so the panel grows from
+   that corner and leaves the way it arrived, quicker than it came. */
+.mnav{
+  display:flex;flex-direction:column;border-top:1px solid var(--rule);
+  transform-origin:top left;
+  opacity:0;transform:translateY(-6px);
+  transition:opacity var(--dur) var(--ease-out),
+             transform var(--move-nav-out) var(--ease-out);
+}
+.mnav.is-open{
+  opacity:1;transform:translateY(0);
+  transition:opacity var(--dur) var(--ease-out),
+             transform var(--move-nav) var(--ease-out);
+}
+.mnav a{padding:.85rem var(--gut);border-bottom:1px solid var(--rule);text-decoration:none;font-weight:600}
+.mnav a[aria-current]{color:var(--ink);box-shadow:inset 3px 0 0 var(--gold)}
+.mnav[hidden]{display:none}
+
+@media (min-width:1000px){
+  .head-util{display:block}
+  .burger,.mnav,.tel-m{display:none}
+  .nav-side{display:flex}
+  .brand{--logo-w:172px}
+  .head-in{padding-block:.35rem}
+}
+
+/* ── Hero ────────────────────────────────────────────────────── */
+.hero{display:grid;border-bottom:1px solid var(--rule-firm)}
+.hero-copy{
+  display:flex;flex-direction:column;align-items:flex-start;gap:1.05rem;
+  padding:clamp(2rem,7vw,3.5rem) var(--gut);
+}
+.hero-lede{font-size:1.0625rem;line-height:1.55;max-width:44ch;color:var(--ink)}
+.hero-act{display:flex;flex-wrap:wrap;gap:.6rem}
+.hero-note{font-size:.875rem}
+.hero-note a{color:var(--ink-soft);display:inline-flex;align-items:center;min-height:44px}
+.hero-shot{margin:0;position:relative;background:var(--crumb)}
+.hero-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero-shot figcaption{
+  position:absolute;left:0;bottom:0;right:0;
+  padding:.6rem .9rem;font-size:.75rem;line-height:1.4;
+  color:var(--cream);background:linear-gradient(to top,rgba(32,23,19,.86),rgba(32,23,19,0));
+}
+@media (min-width:860px){
+  .hero{grid-template-columns:53% 47%;align-items:stretch;min-height:calc(100vh - 64px)}
+  .hero-copy{
+    justify-content:center;
+    padding-left:max(var(--gut),calc(50vw - (var(--wrap) / 2)));
+    padding-right:clamp(2rem,4vw,4rem);
+  }
+  .hero-shot img{max-height:calc(100vh - 64px)}
+}
+
+/* ── The ingredient document ─────────────────────────────────── */
+.doc{padding-block:var(--sec-y);border-bottom:1px solid var(--rule-firm)}
+
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.6rem}
+.chip{
+  padding:.55rem .9rem;min-height:44px;
+  background:transparent;border:1px solid var(--rule-firm);border-radius:0;
+  font-size:.875rem;font-weight:600;cursor:pointer;
+  transition:background var(--dur) ease,color var(--dur) ease,
+             border-color var(--dur) ease,transform var(--dur) var(--ease-out);
+}
+.chip:hover{background:var(--surface)}
+/* .btn already had press feedback; the chips did not. */
+.chip:active{transform:scale(.98)}
+.chip.is-on{background:var(--walnut);color:var(--cream);border-color:var(--walnut)}
+@media (prefers-color-scheme:dark){ .chip.is-on{background:var(--cream);color:var(--crumb);border-color:var(--cream)} }
+.filter-note{margin-top:.7rem;font-size:.8125rem;color:var(--ink-soft);min-height:1.2em}
+
+.doc-body{margin-top:2rem}
+.group{margin-top:2.4rem}
+.group.is-out,.group.is-clipped{display:none}
+.group-head{
+  font-family:var(--display);font-weight:400;font-size:1.2rem;
+  font-variation-settings:'opsz' 48;letter-spacing:-.008em;
+  display:flex;align-items:baseline;gap:.6rem;
+  padding-bottom:.5rem;border-bottom:2px solid var(--ink);
+}
+.group-n{font-family:var(--body);font-size:.75rem;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.group-note{margin-top:.55rem;font-size:.875rem;color:var(--ink-soft)}
+
+.rows{margin-top:.2rem}
+.row{border-bottom:1px solid var(--rule)}
+.row.is-out{display:none}
+.row-head{margin:0;font-weight:400}
+.row-btn{
+  width:100%;display:flex;align-items:center;gap:.65rem;
+  padding:.8rem 0;min-height:48px;
+  background:none;border:0;text-align:left;cursor:pointer;
+}
+.row-name{font-size:1.0625rem;font-weight:600}
+.row-plus{
+  margin-left:auto;flex:0 0 auto;position:relative;width:13px;height:13px;
+}
+.row-plus::before,.row-plus::after{
+  content:'';position:absolute;background:var(--ink-soft);
+  transition:transform var(--dur-slow) ease,opacity var(--dur-slow) ease;
+}
+.row-plus::before{inset:6px 0 6px 0;height:1.5px}
+.row-plus::after{inset:0 6px 0 6px;width:1.5px}
+.row-btn[aria-expanded="true"] .row-plus::after{transform:scaleY(0);opacity:0}
+.row-btn:hover .row-name{text-decoration:underline}
+
+.tags{display:inline-flex;gap:.3rem;flex:0 0 auto}
+.tag{
+  border:1px solid var(--rule-firm);padding:.1rem .38rem;
+  font-size:.625rem;font-weight:600;letter-spacing:.11em;
+  color:var(--ink-soft);
+}
+/* Accordion. The 0fr -> 1fr grid track animates to the content's real
+   height without anyone having to guess a max-height, and the inner
+   element does the clipping. `hidden` still governs the a11y tree and
+   the no-JS case; the script removes it before opening and restores
+   it once the collapse has finished. */
+.row-panel{
+  display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows var(--move-panel-out) var(--ease-out),
+             opacity var(--dur) var(--ease-out);
+}
+.row-panel.is-open{
+  grid-template-rows:1fr;opacity:1;
+  transition:grid-template-rows var(--move-panel) var(--ease-out),
+             opacity var(--dur) var(--ease-out);
+}
+.row-panel-in{overflow:hidden;min-height:0;padding-bottom:1rem}
+.row-panel[hidden]{display:none}
+.ing{font-size:.9375rem;line-height:1.6;max-width:74ch;color:var(--ink)}
+.ing + .ing{margin-top:.5rem}
+.ing-lab{
+  display:inline-block;margin-right:.5rem;
+  font-size:.625rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;
+  color:var(--ink-soft);
+}
+.ing .k{font-weight:600;box-shadow:inset 0 -2px 0 var(--gold)}
+.ing.no-list{color:var(--ink-soft);font-style:italic}
+.ing.warn-note{margin-top:.45rem;padding-left:.7rem;border-left:2px solid var(--gold);font-size:.875rem;color:var(--ink-soft);font-style:normal}
+
+/* Show more. Full width so it reads as the end of the list rather
+   than a stray control, and it keeps the sharp-corner system. */
+.more-wrap{margin-top:2rem}
+.more{
+  width:100%;min-height:52px;padding:.9rem 1.2rem;
+  background:transparent;color:var(--ink);
+  border:1px solid var(--rule-firm);border-radius:0;
+  font-weight:600;font-size:.9375rem;cursor:pointer;
+  transition:background var(--dur) ease,border-color var(--dur) ease,transform var(--dur) var(--ease-out);
+}
+.more:hover{background:var(--surface);border-color:var(--ink)}
+.more:active{transform:scale(.995)}
+.more[hidden]{display:none}
+
+/* "Bakery slang" is the source's own name for this legend. Their
+   phrase, recovered, rather than a generic "Key". */
+.slang{margin-top:2.6rem;padding-top:1.1rem;border-top:1px solid var(--rule)}
+.slang-head{
+  font-size:.6875rem;text-transform:uppercase;letter-spacing:.17em;
+  color:var(--ink-soft);font-weight:600;margin-bottom:.9rem;
+}
+.slang-list{display:grid;gap:.35rem 1.6rem;margin:0}
+.slang-list>div{display:flex;gap:.55rem;align-items:baseline;font-size:.8125rem}
+.slang-list dt{font-weight:600;min-width:2.6em;color:var(--ink)}
+.slang-list dd{margin:0;color:var(--ink-soft)}
+.slang-note{margin-top:1rem;font-size:.8125rem;color:var(--ink-soft);max-width:52ch}
+@media (min-width:620px){ .slang-list{grid-template-columns:repeat(3,auto);justify-content:start} }
+
+/* The organic mark carries meaning, so it keeps full ink contrast
+   rather than the gold, which is 1.8:1 here. The upgrade is the
+   semantics and the tooltip, not a colour. */
+.org{font-weight:600;text-decoration:none;cursor:help;border-bottom:1px dotted var(--rule-firm)}
+
+/* ── Grains ──────────────────────────────────────────────────── */
+.grains{border-bottom:1px solid var(--rule-firm)}
+.grain-band{margin:0;max-height:38vh;overflow:hidden;background:var(--surface)}
+.grain-band img{width:100%;height:100%;object-fit:cover}
+.grain-in{padding-block:var(--sec-y)}
+.grain-copy p{margin-top:.9rem;max-width:62ch}
+.facts{margin:2.2rem 0 0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.facts>div{padding:1rem 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-weight:600;font-size:.9375rem}
+.facts dd{margin:.3rem 0 0;font-size:.9375rem;color:var(--ink-soft);max-width:60ch}
+.gi-note{margin-top:1.4rem;padding-left:1rem;border-left:2px solid var(--gold);font-size:.9375rem;color:var(--ink-soft);max-width:62ch}
+@media (min-width:820px){
+  .facts{grid-template-columns:1fr 1fr;column-gap:2.5rem}
+}
+
+/* ── Our story ───────────────────────────────────────────────── */
+.story{padding-block:var(--sec-y);border-bottom:1px solid var(--rule-firm)}
+.story-in{display:grid;gap:2rem}
+.story-copy p{margin-top:.95rem;max-width:56ch}
+.story-copy strong{font-weight:600}
+.story-shot{margin:0}
+.story-shot img{width:100%;border:1px solid var(--rule-firm)}
+
+/* The one line they end their own story on. Given the display face
+   and a gold rule, because it is the closest thing this business has
+   to a stated promise. */
+.story-pull{
+  margin-top:1.6rem;padding-top:1.2rem;
+  border-top:2px solid var(--gold);
+  font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);
+  line-height:1.2;letter-spacing:-.01em;font-variation-settings:'opsz' 48;
+  max-width:22ch;
+}
+
+.story-shot figcaption,.founder-shot figcaption{
+  margin-top:.6rem;font-size:.75rem;color:var(--ink-soft);
+}
+
+/* our-story.html carries the h1, so it needs the top of the page to
+   breathe more than a mid-page section would. */
+.story-lead{padding-top:clamp(2.5rem,6vw,4.5rem)}
+.story-lead h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+
+/* ── The founder ─────────────────────────────────────────────── */
+/* Angela's history is the bakery's origin, not its present, so it
+   sits on the quieter surface below the people running it today. */
+.founder-sec{padding-block:var(--sec-y);background:var(--surface);border-bottom:1px solid var(--rule-firm)}
+.founder-in{display:grid;gap:2rem;align-items:start}
+.founder-copy p{margin-top:.95rem;max-width:58ch}
+.founder-copy strong{font-weight:600}
+.founder-shot{margin:0;max-width:260px}
+/* Only 300px wide at source, so it is never asked to render larger. */
+.founder-shot img{width:100%;border:1px solid var(--rule-firm)}
+
+@media (min-width:820px){
+  .founder-in{grid-template-columns:260px 1fr;gap:2.8rem}
+}
+
+/* ── Back to the list ────────────────────────────────────────── */
+.story-cta{padding-block:var(--sec-y);border-bottom:1px solid var(--rule-firm)}
+.story-cta .hero-act{margin-top:1.6rem}
+
+@media (min-width:860px){
+  .story-in{grid-template-columns:42% 1fr;gap:3rem;align-items:center}
+}
+
+/* ── Special orders ──────────────────────────────────────────── */
+.orders{padding-block:var(--sec-y);background:var(--surface);border-bottom:1px solid var(--rule-firm)}
+.orders-in{display:grid;gap:2.5rem}
+.orders-copy p{margin-top:.9rem;max-width:58ch}
+.terms{list-style:none;margin:1.4rem 0;padding:0;border-top:1px solid var(--rule-firm)}
+.terms li{padding:.65rem 0;border-bottom:1px solid var(--rule);font-size:.9375rem}
+.orders-alt{font-size:.9375rem;color:var(--ink-soft);margin-top:1rem}
+/* CRAFT: the framed monogram's own geometry, used exactly once, on
+   the block that is the conversion moment. Double rule via inset
+   shadows (which frees both pseudo-elements for the corner marks),
+   and two opposing gold corners, as on the mark itself. A competitor
+   cannot borrow this without borrowing HBB's logo. */
+.orders-flavours{
+  position:relative;
+  padding:1.7rem 1.5rem 1.4rem;
+  background:var(--ground);
+  border:1px solid var(--rule-firm);
+  box-shadow:inset 0 0 0 4px var(--ground), inset 0 0 0 5px var(--rule);
+}
+.orders-flavours::before,
+.orders-flavours::after{
+  content:'';position:absolute;width:10px;height:10px;
+  border:1.5px solid var(--gold);pointer-events:none;
+}
+.orders-flavours::before{top:9px;left:9px;border-right:0;border-bottom:0}
+.orders-flavours::after{bottom:9px;right:9px;border-left:0;border-top:0}
+.orders-flavours h3{font-size:.6875rem;text-transform:uppercase;letter-spacing:.17em;color:var(--ink-soft);margin-bottom:.9rem}
+.flavours{list-style:none;margin:0 0 1rem;padding:0;columns:2;column-gap:1.6rem}
+.flavours li{
+  break-inside:avoid;padding:.42rem 0;border-bottom:1px solid var(--rule);
+  font-size:.9375rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;
+}
+.nocup{font-size:.625rem;text-transform:uppercase;letter-spacing:.11em;color:var(--ink-soft)}
+@media (min-width:880px){
+  .orders-in{grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:start}
+}
+
+/* ── Visit ───────────────────────────────────────────────────── */
+.visit{padding-block:var(--sec-y);border-bottom:1px solid var(--rule-firm)}
+.visit-in{display:grid;gap:2rem}
+.addr{margin-top:.5rem;font-size:1.0625rem;color:var(--ink-soft)}
+.hours{width:100%;border-collapse:collapse;margin-top:1.6rem;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:.5rem 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}
+.hours th{font-weight:400;color:var(--ink)}
+.hours tr.is-today th,.hours tr.is-today td{font-weight:600}
+.today-mark{font-size:.625rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-left:.4rem}
+@media (prefers-color-scheme:light){ .today-mark{color:var(--walnut)} }
+.visit-act{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.visit-shot{margin:0}
+.visit-shot img{width:100%;border:1px solid var(--rule-firm)}
+@media (min-width:860px){
+  .visit-in{grid-template-columns:1fr 46%;gap:3rem;align-items:start}
+}
+
+/* ── Contact ─────────────────────────────────────────────────── */
+/* Every other section closes with a rule; this one ran straight
+   into the footer with nothing between them. */
+.contact{padding-block:var(--sec-y);border-bottom:1px solid var(--rule-firm)}
+.contact-in{display:grid;gap:2rem}
+.contact p{margin-top:.9rem;max-width:52ch}
+.form{display:grid;gap:1.1rem}
+.field{display:grid;gap:.35rem}
+.field label{font-size:.8125rem;font-weight:600;letter-spacing:.02em}
+.field input,.field textarea{
+  font:inherit;font-size:1rem;color:var(--ink);
+  background:var(--ground);
+  border:1px solid var(--rule-firm);border-radius:0;
+  padding:.7rem .8rem;min-height:46px;width:100%;
+  transition:border-color var(--dur) ease;
+}
+.field textarea{min-height:120px;resize:vertical}
+.field input:hover,.field textarea:hover{border-color:var(--ink-soft)}
+.field input:focus-visible,.field textarea:focus-visible{border-color:var(--ink);outline:2px solid var(--gold);outline-offset:1px}
+.field input.is-bad,.field textarea.is-bad{border-color:#A3392B;border-width:2px}
+@media (prefers-color-scheme:dark){ .field input.is-bad,.field textarea.is-bad{border-color:#E8907F} }
+.err{font-size:.8125rem;color:#8C3123;font-weight:600}
+@media (prefers-color-scheme:dark){ .err{color:#F0A395} }
+.err[hidden]{display:none}
+
+.spinner{display:none;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%}
+.is-busy .spinner{display:inline-block;animation:spin var(--spin) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.is-busy .btn-label{opacity:.8}
+
+.form-status{font-size:.9375rem;min-height:1.4em}
+.form-status.is-ok{color:#3F6B3B;font-weight:600}
+.form-status.is-err{color:#8C3123;font-weight:600}
+@media (prefers-color-scheme:dark){
+  .form-status.is-ok{color:#9CCF95}
+  .form-status.is-err{color:#F0A395}
+}
+@media (min-width:860px){
+  .contact-in{grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+.site-foot{background:var(--crumb);color:var(--on-dark);padding-block:2.6rem 1.6rem}
+.foot-in{display:grid;gap:1.8rem;align-items:start}
+.foot-mark{width:92px;height:auto;border:1px solid rgba(244,238,229,.25)}
+.foot-col p{margin-top:.3rem;font-size:.9375rem;color:rgba(244,238,229,.82)}
+/* Footer links are standalone targets, not inline prose, so they get
+   a real 44px hit area rather than the bare line-box. */
+.foot-col a{color:var(--cream);display:inline-flex;align-items:center;min-height:44px}
+/* The badge lockup carries "ANCIENT GRAINS", "EST 2018" and "MADE TO
+   NOURISH" in letterspaced caps. All three were real brand copy that
+   appeared nowhere on the site. Set here in the mark's own treatment. */
+.colophon{
+  margin-top:2.2rem;padding-top:1rem;
+  border-top:1px solid rgba(244,238,229,.18);
+  display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;
+  font-size:.75rem;color:rgba(244,238,229,.6);
+}
+.colophon-mark{
+  font-size:.6875rem;text-transform:uppercase;letter-spacing:.22em;
+  font-weight:600;color:rgba(244,238,229,.78);
+}
+@media (min-width:700px){
+  .foot-in{grid-template-columns:auto 1fr 1fr;gap:3rem}
+}
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  /* Gentler, not zero. Movement is removed because that is what
+     causes trouble; the opacity fades stay, slightly quicker, since
+     they are what makes a state change legible. Every transition on
+     this page reads from these tokens, so this genuinely wins
+     without needing !important.
+
+     The spinner keeps turning, because it is the only signal that
+     the form is working, but it slows so it does not strobe. */
+  :root{
+    --dur:.12s; --dur-slow:.12s;
+    --move-flip:0s; --move-panel:0s; --move-panel-out:0s;
+    --move-nav:0s; --move-nav-out:0s;
+    --spin:2.4s;
+  }
+  html{ scroll-behavior:auto; }
+  /* The panel still needs to change height, just without the tween. */
+  .row-panel{ transition-property:opacity; }
+  .mnav{ transform:none; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MOTION, moments 4-7
+   ══════════════════════════════════════════════════════════════ */
+
+/* Each headline line sits in its own overflow-hidden mask and rises
+   out of it. This is the one moment worth real presence: the
+   headline is the largest thing on the page and it was simply
+   appearing. The first line carries NO delay, so the LCP element
+   starts painting immediately; the two below it follow. */
+.reveal-lines .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.reveal-lines .ln > span{display:block;will-change:transform}
+
+@keyframes lineUp{ from{transform:translateY(105%)} to{transform:translateY(0)} }
+@keyframes rise  { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+@keyframes draw  { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+/* The photograph settles as it uncovers rather than only wiping.
+   A wipe alone reads mechanical; the slight scale gives it weight. */
+@keyframes uncover{
+  from{clip-path:inset(0 0 100% 0);transform:scale(1.05)}
+  to  {clip-path:inset(0 0 0 0);   transform:scale(1)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+
+  /* 4 - headline */
+  .reveal-lines .ln > span{ animation:lineUp .72s var(--ease-out) both }
+  .reveal-lines .ln:nth-child(2) > span{ animation-delay:.09s }
+  .reveal-lines .ln:nth-child(3) > span{ animation-delay:.18s }
+
+  /* 4b - the rest of the hero arrives after the headline has landed */
+  .hero-copy .eyebrow,
+  .hero-copy .hero-lede,
+  .hero-copy .hero-act,
+  .hero-copy .hero-note{ animation:rise .55s var(--ease-out) both }
+  .hero-copy .eyebrow  { animation-delay:.02s }
+  .hero-copy .hero-lede{ animation-delay:.34s }
+  .hero-copy .hero-act { animation-delay:.42s }
+  .hero-copy .hero-note{ animation-delay:.5s }
+  .hero-copy .gold-rule{ transform-origin:left center; animation:draw .6s var(--ease-out) .28s both }
+
+  /* 5 - image reveal */
+  .reveal{ clip-path:inset(0 0 100% 0) }
+  .reveal.is-seen{ animation:uncover .8s var(--ease-out) both }
+
+  /* 6 - show-more stagger */
+  .group.just-shown{ animation:rise .45s var(--ease-out) both }
+  .group.just-shown:nth-of-type(2){animation-delay:0s}
+  .group.just-shown:nth-of-type(3){animation-delay:.05s}
+  .group.just-shown:nth-of-type(4){animation-delay:.1s}
+  .group.just-shown:nth-of-type(5){animation-delay:.15s}
+  .group.just-shown:nth-of-type(6){animation-delay:.2s}
+  .group.just-shown:nth-of-type(n+7){animation-delay:.25s}
+}
+
+/* 7 - the filter's active state travels between chips instead of
+   teleporting. Same idea as the menu FLIP, applied to the control
+   that drives it, so the two read as one system. Scale rather than
+   width keeps it on the compositor. */
+.filters{position:relative}
+.chip-ind{
+  position:absolute;left:0;top:0;width:1px;height:1px;
+  background:var(--walnut);transform-origin:0 0;pointer-events:none;
+  opacity:0;
+  transition:transform var(--move-flip) var(--ease-out),opacity var(--dur) ease;
+}
+.chip-ind.is-ready{opacity:1}
+@media (prefers-color-scheme:dark){ .chip-ind{background:var(--cream)} }
+/* The chip sits above the indicator and loses its own fill, so the
+   travelling block is the only thing that moves. */
+.chip{position:relative;z-index:1;background:transparent}
+.chip.is-on{background:transparent;border-color:var(--walnut);color:var(--cream)}
+@media (prefers-color-scheme:dark){ .chip.is-on{border-color:var(--cream);color:var(--crumb)} }
+
+/* The plus becomes a minus by rotating its vertical stroke down onto
+   the horizontal one, so the two strokes visibly merge into a single
+   bar. Rotating the whole glyph 180deg, which is the obvious move,
+   is invisible: a plus is symmetrical about that axis. */
+.row-plus::after{transform-origin:50% 50%}
+.row-btn[aria-expanded="true"] .row-plus::after{transform:rotate(90deg);opacity:0}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal,.reveal.is-seen{clip-path:none;animation:none;transform:none}
+  .group.just-shown{animation:none}
+  .reveal-lines .ln > span{animation:none}
+  .chip-ind{transition:opacity var(--dur) ease}
+  .row-plus::after{transition:none}
+}

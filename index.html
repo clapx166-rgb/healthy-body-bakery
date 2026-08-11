@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthy Body Bakery, Goodlettsville TN</title>
+<meta name="description" content="A Goodlettsville bakery built on ancient grains: dark rye, oats and sorghum instead of modern wheat. Every item's full ingredient list is published, labelled gluten free, dairy free, keto friendly and vegan.">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sourceserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="head-util">
+  <div class="wrap head-util-in">
+    <p class="status" id="openStatus" data-empty="true"><span class="dot" aria-hidden="true"></span><span id="openText"></span></p>
+    <a class="tel" href="tel:+16155806757"><span aria-hidden="true">&#9742;</span> (615)&nbsp;580-6757</a>
+  </div>
+</div>
+
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+
+    <div class="head-l">
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileNav">
+        <span class="bars" aria-hidden="true"></span> <span class="burger-txt">Menu</span>
+      </button>
+      <nav class="nav-side" aria-label="Main">
+        <a href="#whats-in-it">What&rsquo;s in it</a>
+        <a href="#grains">The grains</a>
+        <a href="our-story.html">Our story</a>
+      </nav>
+    </div>
+
+    <a class="brand" href="#top" aria-label="Healthy Body Bakery, home">
+      <img src="assets/img/logo-badge.png" alt="" width="480" height="600" decoding="async">
+    </a>
+
+    <div class="head-r">
+      <nav class="nav-side" aria-label="Main, continued">
+        <a href="#orders">Special orders</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="tel tel-m" href="tel:+16155806757" aria-label="Call (615) 580-6757"><span aria-hidden="true">&#9742;</span></a>
+    </div>
+
+  </div>
+  <nav class="mnav" id="mobileNav" aria-label="Main, mobile" hidden>
+    <a href="#whats-in-it">What&rsquo;s in it</a>
+    <a href="#grains">The grains</a>
+    <a href="our-story.html">Our story</a>
+    <a href="#orders">Special orders</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ─────────────────────────  HERO  ───────────────────────── -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Goodlettsville, Tennessee</p>
+    <h1 class="reveal-lines">
+      <span class="ln"><span>Dark&nbsp;rye.</span></span>
+      <span class="ln"><span>Oats. Sorghum.</span></span>
+      <span class="ln"><span>No modern wheat.</span></span>
+    </h1>
+    <div class="gold-rule" aria-hidden="true"></div>
+    <p class="hero-lede">Every item&rsquo;s full ingredient list is published on this page. Gluten
+      free, dairy free, keto friendly and vegan, labelled per item. Read it before you decide.</p>
+    <div class="hero-act">
+      <a class="btn" href="https://calendly.com/officeadmin-healthybodybakery/event-tasting" target="_blank" rel="noopener">Book a tasting</a>
+      <a class="btn ghost" href="tel:+16155806757">(615)&nbsp;580-6757</a>
+    </div>
+    <p class="hero-note"><a href="#whats-in-it">See the whole list &darr;</a></p>
+  </div>
+  <figure class="hero-shot">
+    <img src="assets/img/cake-900.jpg"
+         srcset="assets/img/cake-900.jpg 675w, assets/img/cake-1500.jpg 1125w"
+         sizes="(max-width: 860px) 100vw, 47vw"
+         width="1125" height="1500" fetchpriority="high" decoding="async"
+         alt="A black cocoa layer cake cut open on a gold board, showing dark rye crumb between layers of speckled frosting">
+    <figcaption>Black Cocoa cake. Dark rye flour, black cocoa, natural cocoa.</figcaption>
+  </figure>
+</section>
+
+<!-- ───────────────────  THE INGREDIENT DOCUMENT  ─────────────────── -->
+<section class="doc" id="whats-in-it">
+  <div class="wrap">
+    <p class="eyebrow">The list</p>
+    <h2>Everything we bake, and everything in it</h2>
+    <p class="lede">Because everyone eats differently, we offer a variety of options including gluten
+      free, nut free, dairy free, vegan, and keto&#8209;friendly selections. Filter the list to yours,
+      then open any item to read exactly what is in it.</p>
+
+    <div class="filters" role="group" aria-label="Filter by dietary need">
+      <span class="chip-ind" id="chipInd" aria-hidden="true"></span>
+      <button class="chip is-on" data-f="all"  aria-pressed="true">Everything</button>
+      <button class="chip"       data-f="gf"   aria-pressed="false">Gluten free</button>
+      <button class="chip"       data-f="df"   aria-pressed="false">Dairy free</button>
+      <button class="chip"       data-f="kf"   aria-pressed="false">Keto friendly</button>
+      <button class="chip"       data-f="v"    aria-pressed="false">Vegan</button>
+    </div>
+    <p class="filter-note" id="filterNote" role="status" aria-live="polite"></p>
+
+    <div id="docBody" class="doc-body"></div>
+
+    <div class="more-wrap">
+      <button class="more" id="showMore" type="button" aria-expanded="false" aria-controls="docBody"></button>
+    </div>
+
+    <div class="slang">
+      <h3 class="slang-head">Bakery slang</h3>
+      <dl class="slang-list">
+        <div><dt>(DF)</dt><dd>Dairy Free</dd></div>
+        <div><dt>(GF)</dt><dd>Gluten Free</dd></div>
+        <div><dt>(KF)</dt><dd>Keto Friendly, Low Carb</dd></div>
+        <div><dt>(V)</dt><dd>Vegan</dd></div>
+        <div><dt>*</dt><dd>Organic</dd></div>
+      </dl>
+      <p class="slang-note">Our keto&#8209;friendly products use erythritol, which is derived from corn.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  GRAINS  ───────────────────────── -->
+<section class="grains" id="grains">
+  <figure class="grain-band">
+    <img src="assets/img/grain-1200.jpg"
+         srcset="assets/img/grain-1200.jpg 1100w, assets/img/grain-1800.jpg 1800w"
+         sizes="100vw" width="1800" height="1350" loading="lazy" decoding="async"
+         alt="Raw grains in three bands: pale quinoa, plump rye berries and sorghum">
+  </figure>
+  <div class="wrap grain-in">
+    <div class="grain-copy">
+      <p class="eyebrow">Why it tastes like that</p>
+      <h2>We always start with ancient grains</h2>
+      <p>Some of our favorite ancient grains are Pure Dark Rye Berries (less gluten than wheat), Oats
+        (gluten free) and Sorghum (gluten free). Ancient grains are largely unchanged over the last
+        several hundred years. Modern wheat, which has been constantly bred and modified, is not an
+        ancient grain.</p>
+      <p>We also prefer to use whole grains, which are higher in protein, fibre, vitamins and minerals
+        than refined grains such as white flour.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Fava bean, garbanzo, potato starch, tapioca</dt>
+        <dd>What our gluten free flours are actually made of. Beans and roots.</dd></div>
+      <div><dt>Black cocoa and natural cocoa</dt>
+        <dd>Black cocoa is dark and smooth, and balances the bitterness of natural cocoa, which is high
+          in antioxidants.</dd></div>
+      <div><dt>Honey, blackstrap molasses, demerara</dt>
+        <dd>We sweeten with ingredients that carry vitamins and minerals. Blackstrap molasses is rich
+          in iron.</dd></div>
+      <div><dt>Pure olive oil and real butter</dt>
+        <dd>They contain no carbohydrates, so they slow blood sugar when eaten with higher&nbsp;GI foods.</dd></div>
+    </dl>
+    <p class="gi-note">Ancient whole grains tend to have low Glycemic Index values, meaning they are
+      slower to cause increases in blood sugar levels.</p>
+  </div>
+</section>
+
+<!-- ──────────────────────  SPECIAL ORDERS  ────────────────────── -->
+<section class="orders" id="orders">
+  <div class="wrap orders-in">
+    <div class="orders-copy">
+      <p class="eyebrow">Special orders</p>
+      <h2>Your guests will be talking about it long after the event ends</h2>
+      <p>Cakes are available as a 3&#8209;layer round in 6, 8, 10, 12 and 14&#8209;inch, or as a
+        1&#8209;layer 6&#8209;inch or half sheet. Frosting starts from a cream cheese or dairy free
+        base, with one additional flavour if you want one.</p>
+
+      <ul class="terms">
+        <li><strong>72 hours</strong> advance notice required</li>
+        <li><strong>Payment in full</strong> required to place the order</li>
+      </ul>
+
+      <a class="btn" href="https://calendly.com/officeadmin-healthybodybakery/event-tasting" target="_blank" rel="noopener">Book a tasting</a>
+      <p class="orders-alt">Or call <a href="tel:+16155806757">(615)&nbsp;580-6757</a>. We bake fresh
+        and rotate flavours every day, so calling is the fastest way to find out what is in today.</p>
+    </div>
+
+    <div class="orders-flavours">
+      <h3>Flavours available to order</h3>
+      <ul class="flavours" id="orderFlavours"></ul>
+      <p class="tiny">Frosting: cream cheese or dairy free (V) base, plus one of black cocoa, black
+        cocoa &amp; natural cocoa, cinnamon, coconut, lemon, peanut butter, strawberry or vanilla.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  VISIT  ───────────────────────── -->
+<section class="visit" id="visit">
+  <div class="wrap visit-in">
+    <div class="visit-copy">
+      <p class="eyebrow">Visit</p>
+      <h2>913 Conference Drive, Suite 106</h2>
+      <p class="addr">Goodlettsville, TN 37072</p>
+
+      <table class="hours">
+        <caption class="vh">Opening hours</caption>
+        <tbody id="hoursBody"></tbody>
+      </table>
+
+      <div class="visit-act">
+        <a class="btn ghost" href="tel:+16155806757">Call (615)&nbsp;580-6757</a>
+        <a class="btn ghost" href="https://www.google.com/maps/place/Healthy+Body+Bakery/@36.3221354,-86.7030396,17z/data=!3m1!4b1!4m5!3m4!1s0x8864454f668fe02b:0x27cf134ea1bc3e5f!8m2!3d36.3221354!4d-86.7008509" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+
+    <figure class="visit-shot">
+      <img src="assets/img/room-900.jpg"
+           srcset="assets/img/room-900.jpg 675w, assets/img/room-1400.jpg 1050w"
+           sizes="(max-width: 860px) 100vw, 46vw"
+           width="1050" height="1400" loading="lazy" decoding="async"
+           alt="Inside the bakery at golden hour: wood tables, black chairs and the Healthy Body Bakery wordmark on the door glass">
+    </figure>
+  </div>
+
+</section>
+
+<!-- ─────────────────────────  CONTACT  ───────────────────────── -->
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <p class="eyebrow">Questions</p>
+      <h2>We&rsquo;d love to hear from you</h2>
+      <p>Have questions or comments about Healthy Body Bakery? Send this and we will respond to you as
+        soon as we can.</p>
+      <p class="tiny">Booking a tasting for a special order? Use
+        <a href="https://calendly.com/officeadmin-healthybodybakery/event-tasting" target="_blank" rel="noopener">the booking link</a>
+        instead. It is faster.</p>
+    </div>
+
+    <form class="form" id="contactForm" novalidate>
+      <div class="field">
+        <label for="cf-name">Your name</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-err">
+        <p class="err" id="cf-name-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-err">
+        <p class="err" id="cf-email-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="cf-msg">Message</label>
+        <textarea id="cf-msg" name="message" rows="5" required aria-describedby="cf-msg-err"></textarea>
+        <p class="err" id="cf-msg-err" hidden></p>
+      </div>
+      <button class="btn" type="submit" id="cf-submit">
+        <span class="btn-label">Send message</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+      <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <img class="foot-mark" src="assets/img/logo-mono.png" alt="" width="180" height="225" loading="lazy" decoding="async">
+    <div class="foot-col">
+      <h2 class="vh">Contact</h2>
+      <p><a href="tel:+16155806757">(615)&nbsp;580-6757</a></p>
+      <p><a href="mailto:officeadmin@healthybodybakery.net">officeadmin@healthybodybakery.net</a></p>
+      <p>913 Conference Drive, Suite 106<br>Goodlettsville, TN 37072</p>
+    </div>
+    <div class="foot-col">
+      <h2 class="vh">Elsewhere</h2>
+      <p><a href="https://www.facebook.com/HealthyBodyBakery/" target="_blank" rel="noopener">Facebook</a></p>
+      <p><a href="https://www.instagram.com/healthybodybakery/" target="_blank" rel="noopener">Instagram</a></p>
+      <p><a href="#visit">Hours &amp; directions</a></p>
+    </div>
+  </div>
+  <p class="colophon wrap">
+    <span class="colophon-mark">Ancient Grains &middot; Est 2018 &middot; Made to Nourish</span>
+    <span class="colophon-place">Goodlettsville, Tennessee</span>
+  </p>
+</footer>
+
+<script src="script.js?v=10"></script>
+</body>
+</html>
